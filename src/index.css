@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #03050d;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.14), transparent 36%),
+      radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.11), transparent 34%),
+      radial-gradient(circle at 52% 88%, rgba(168, 85, 247, 0.13), transparent 42%),
+      linear-gradient(180deg, #03050d 0%, #070b1a 48%, #040611 100%);
+    background-attachment: fixed;
+  }
+
+  /* Sleek midnight scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #040611;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.45), rgba(168, 85, 247, 0.45));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.7), rgba(56, 189, 248, 0.7));
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(255, 255, 255, 0.022) 100%
+    );
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 24px 60px -20px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .glass-panel-strong {
+    background: linear-gradient(
+      155deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(8, 12, 28, 0.82) 100%
+    );
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 28px 80px -24px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .text-gradient-luxury {
+    background: linear-gradient(
+      115deg,
+      #fef3c7 0%,
+      #fbbf24 24%,
+      #f8fafc 50%,
+      #93c5fd 76%,
+      #d8b4fe 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(125deg, #fffbeb 0%, #fde68a 30%, #f59e0b 68%, #fef3c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .year-3d {
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fef3c7 22%,
+      #fbbf24 46%,
+      #e2e8f0 64%,
+      #7dd3fc 84%,
+      #c084fc 100%
+    );
+    background-size: 100% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 18px 34px rgba(251, 191, 36, 0.22))
+      drop-shadow(0 0 55px rgba(56, 189, 248, 0.18));
+    text-shadow: none;
+  }
+
+  .btn-celebrate {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #f59e0b 0%, #fde68a 36%, #38bdf8 74%, #a855f7 100%);
+    background-size: 240% 240%;
+    box-shadow:
+      0 10px 35px -6px rgba(251, 191, 36, 0.45),
+      0 0 28px rgba(56, 189, 248, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease,
+      background-position 0.5s ease;
+  }
+
+  .btn-celebrate:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 18px 46px -8px rgba(251, 191, 36, 0.6),
+      0 0 42px rgba(168, 85, 247, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .btn-celebrate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 80%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-celebrate:hover::after {
+    transform: translateX(130%);
+  }
+
+  .noise-overlay {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-slow,
+  .animate-aurora-slower,
+  .animate-shimmer,
+  .animate-float,
+  .eq-bar {
+    animation: none !important;
+  }
+}
